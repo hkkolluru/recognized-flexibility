@@ -218,6 +218,15 @@ for k in [k for k in M if k.startswith(("corner", "cells", "local", "low", "mid"
     assert M[k] not in ("", "nan", "-nan"), k
 
 # Extra shift calculations are separate from the locked tariff analyses.
+prior_recovery = rows("robustness/prior_recovery.csv")
+for scale, macro in [(0.5, "priorHalfRecovery"), (1.0, "chOriginRec"), (2.0, "priorDoubleRecovery")]:
+    sample = [row for row in prior_recovery if float(row["scale"]) == scale]
+    assert sorted(int(row["seed"]) for row in sample) == sorted(meta["seeds"])
+    value = pct(mean(float(row["recovery"]) for row in sample))
+    if macro in M:
+        assert M[macro] == value
+    M[macro] = value
+
 shift = {(row["case"], row["reports"]): row for row in rows("shift_exact.csv")}
 for case, label in [("base", "Low"), ("ample", "High")]:
     for reports, suffix in [("Cmw", "Demand"), ("Dmw", "Capacity")]:

@@ -60,7 +60,7 @@ non-zero status if any step fails. The stored files are never written.
 | 3 `experiments/03_regret_and_scale.py` | Section 5.1 (regret) | prior-only recognition, the regret interaction and the step sizes | |
 | 4 `experiments/04_interactions_and_channels.py` | Section 5.1, Tables 1 and 2 | corner interactions and sign stability, correctly recognized value, the six channel scenarios and their recovery shares | |
 | 5 `experiments/05_robustness_and_transfer.py` | Sections 5.1 and 5.2 | the 20-seed and larger-sample corner interactions, the grid-resolution check and the transfer of fitted index weights | whether fixed weights still rank profiles (not computed) |
-| 6 `experiments/07_duty_exposure.py` | Table 3 | the gains of the origin, lane and facility channels at six duties, and that the baseline duty reproduces Table 2 | |
+| 6 `experiments/07_duty_exposure.py` and `experiments/10_prior_recovery.py` | Table 3 | the gains of the origin, lane and facility channels at six duties, the baseline comparison with Table 2, and origin-channel recovery under three prior widths | |
 | 7 `experiments/08_corner_recognition.py` | Section 5.1 | the share of sourcing options judged confidently and the recognized share of value at the four baseline origin-lane corners, and that the value interaction reproduces the stored one | |
 | 8 `experiments/06_figure1.py` | Figure 1 | that the figure is drawn from the stored results without error | the pixels, which depend on the platform's fonts |
 | 9 `statistics/inputs/make_inputs.py` | statistics inputs | the long-format tables the analysis plan reads | |
