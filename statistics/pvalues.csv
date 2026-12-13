@@ -1,0 +1,212 @@
+row,col,colgroup,claim,claim_type,family,p_raw,p_adj,correction
+"E1 sourcing (U,L)",corner interaction,,i1,single,i1,,,none
+"E2 lane (L,F)",corner interaction,,i1,single,i1,,,none
+"E3 sourcing (U,L) with certificate 0.8",corner interaction,,i1,single,i1,,,none
+"E3 sourcing (own mapping U, certificate C)",corner interaction,,i1,single,i1,,,none
+"E1 sourcing (U,L)",mean absolute cross-difference,,i2,single,i2,,,none
+"E2 lane (L,F)",mean absolute cross-difference,,i2,single,i2,,,none
+"E3 sourcing (U,L) with certificate 0.8",mean absolute cross-difference,,i2,single,i2,,,none
+"E3 sourcing (own mapping U, certificate C)",mean absolute cross-difference,,i2,single,i2,,,none
+t=0.1 q=0.6,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.1 q=0.7,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.1 q=0.8,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.1 q=0.85,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.1 q=0.9,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.1 q=0.95,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.2 q=0.6,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.2 q=0.7,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.2 q=0.8,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.2 q=0.85,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.2 q=0.9,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.2 q=0.95,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.3 q=0.6,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.3 q=0.7,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.3 q=0.8,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.3 q=0.85,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.3 q=0.9,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.3 q=0.95,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.4 q=0.6,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.4 q=0.7,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.4 q=0.8,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.4 q=0.85,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.4 q=0.9,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.4 q=0.95,corner interaction by cell,,i3a,single,i3a,,,none
+t=0.5 q=0.8,corner interaction by cell,,i3b,single,i3b,,,none
+t=0.5 q=0.85,corner interaction by cell,,i3b,single,i3b,,,none
+t=0.5 q=0.9,corner interaction by cell,,i3b,single,i3b,,,none
+t=0.5 q=0.95,corner interaction by cell,,i3b,single,i3b,,,none
+t=0.6 q=0.8,corner interaction by cell,,i3b,single,i3b,,,none
+t=0.6 q=0.85,corner interaction by cell,,i3b,single,i3b,,,none
+t=0.6 q=0.9,corner interaction by cell,,i3b,single,i3b,,,none
+t=0.6 q=0.95,corner interaction by cell,,i3b,single,i3b,,,none
+t=1 q=0.6,corner interaction by cell,,i3c,single,i3c,,,none
+t=1 q=0.7,corner interaction by cell,,i3c,single,i3c,,,none
+t=1 q=0.8,corner interaction by cell,,i3c,single,i3c,,,none
+t=1 q=0.85,corner interaction by cell,,i3c,single,i3c,,,none
+t=1 q=0.9,corner interaction by cell,,i3c,single,i3c,,,none
+t=1 q=0.95,corner interaction by cell,,i3c,single,i3c,,,none
+t=1.26 q=0.6,corner interaction by cell,,i3c,single,i3c,,,none
+t=1.26 q=0.7,corner interaction by cell,,i3c,single,i3c,,,none
+t=1.26 q=0.8,corner interaction by cell,,i3c,single,i3c,,,none
+t=1.26 q=0.85,corner interaction by cell,,i3c,single,i3c,,,none
+t=1.26 q=0.9,corner interaction by cell,,i3c,single,i3c,,,none
+t=1.26 q=0.95,corner interaction by cell,,i3c,single,i3c,,,none
+regret corner interaction,corner interaction (E8),,i4,single,i4,,,none
+R corner interaction,corner interaction (E8),,i4,single,i4,,,none
+R baseline,baseline values,,p1,single,p1,,,none
+R_correct baseline,baseline values,,p1,single,p1,,,none
+R minus R_correct baseline,baseline values,,p1,single,p1,,,none
+R corner interaction (U x L),corner interaction,,p2,single,p2,,,none
+R_correct corner interaction (U x L),corner interaction,,p2,single,p2,,,none
+origin (S+U),R_sourcing,,p3,batch,p3,4.918909042917863e-10,2.4594545214589316e-09,holm
+lane (S+L),R_sourcing,,p3,batch,p3,8.6860127724143e-05,0.000173720255448286,holm
+facility (S+F),R_sourcing,,p3,batch,p3,0.00012231656362049202,0.000173720255448286,holm
+origin and lane (S+U+L),R_sourcing,,p3,batch,p3,3.1535763329024396e-09,1.2614305331609759e-08,holm
+integrated (S+U+L+F),R_sourcing,,p3,batch,p3,4.352231695485178e-09,1.3056695086455534e-08,holm
+origin (S+U),R_correct_sourcing,,p4,batch,p4,2.7961860138418287e-10,1.3980930069209143e-09,holm
+lane (S+L),R_correct_sourcing,,p4,batch,p4,9.376767660202309e-05,0.00018753535320404618,holm
+facility (S+F),R_correct_sourcing,,p4,batch,p4,0.00011204487520814811,0.00018753535320404618,holm
+origin and lane (S+U+L),R_correct_sourcing,,p4,batch,p4,3.737045168017105e-09,1.494818067206842e-08,holm
+integrated (S+U+L+F),R_correct_sourcing,,p4,batch,p4,4.3926829624972745e-09,1.494818067206842e-08,holm
+origin (S+U),regret_share_sourcing,,p5,batch,p5,1.6022454890055273e-10,8.011227445027637e-10,holm
+lane (S+L),regret_share_sourcing,,p5,batch,p5,8.594830094845879e-05,0.00017036881205632307,holm
+facility (S+F),regret_share_sourcing,,p5,batch,p5,8.518440602816154e-05,0.00017036881205632307,holm
+origin and lane (S+U+L),regret_share_sourcing,,p5,batch,p5,4.103159314469047e-09,1.2309477943407143e-08,holm
+integrated (S+U+L+F),regret_share_sourcing,,p5,batch,p5,2.891215531212067e-09,1.1564862124848268e-08,holm
+origin (S+U),recovery of R,,p6,single,p6,,,none
+lane (S+L),recovery of R,,p6,single,p6,,,none
+facility (S+F),recovery of R,,p6,single,p6,,,none
+origin and lane (S+U+L),recovery of R,,p6,single,p6,,,none
+origin (S+U),recovery of R_correct,,p7,single,p7,,,none
+lane (S+L),recovery of R_correct,,p7,single,p7,,,none
+facility (S+F),recovery of R_correct,,p7,single,p7,,,none
+origin and lane (S+U+L),recovery of R_correct,,p7,single,p7,,,none
+integrated,0.5,,s1,all-of,s1,1.5133839989026937e-09,1.5133839989026937e-09,none
+integrated,0.7,,s1,all-of,s1,4.352231695485178e-09,4.352231695485178e-09,none
+integrated,0.9,,s1,all-of,s1,1.3827993855649092e-09,1.3827993855649092e-09,none
+integrated,0.5,,s2,all-of,s2,2.513994305178849e-10,2.513994305178849e-10,none
+integrated,0.7,,s2,all-of,s2,1.899792563959978e-09,1.899792563959978e-09,none
+integrated,0.9,,s2,all-of,s2,7.94134696686242e-09,7.94134696686242e-09,none
+integrated,0.5,,s3,all-of,s3,2.8809085167261e-06,2.8809085167261e-06,none
+integrated,0.7,,s3,all-of,s3,1.4758185632836173e-07,1.4758185632836173e-07,none
+integrated,0.9,,s3,all-of,s3,8.294168503917214e-09,8.294168503917214e-09,none
+integrated,0.5,,s4,all-of,s4,2.5540834809476253e-09,2.5540834809476253e-09,none
+integrated,0.7,,s4,all-of,s4,1.0724272552969562e-08,1.0724272552969562e-08,none
+integrated,0.9,,s4,all-of,s4,7.69577399568651e-09,7.69577399568651e-09,none
+all 20 seeds,corner interaction,,r1,single,r1,,,none
+original seeds,corner interaction,,r1,single,r1,,,none
+new seeds,corner interaction,,r1,single,r1,,,none
+U=0 L=0,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0 L=0.1,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0 L=0.2,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0 L=0.3,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0 L=0.4,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0 L=0.5,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0 L=0.6,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0 L=0.7,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0 L=0.8,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0 L=0.9,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.1 L=0,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.1 L=0.1,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.1 L=0.2,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.1 L=0.3,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.1 L=0.4,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.1 L=0.5,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.1 L=0.6,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.1 L=0.7,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.1 L=0.8,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.1 L=0.9,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.2 L=0,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.2 L=0.1,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.2 L=0.2,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.2 L=0.3,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.2 L=0.4,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.2 L=0.5,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.2 L=0.6,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.2 L=0.7,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.2 L=0.8,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.2 L=0.9,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.3 L=0,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.3 L=0.1,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.3 L=0.2,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.3 L=0.3,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.3 L=0.4,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.3 L=0.5,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.3 L=0.6,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.3 L=0.7,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.3 L=0.8,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.3 L=0.9,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.4 L=0,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.4 L=0.1,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.4 L=0.2,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.4 L=0.3,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.4 L=0.4,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.4 L=0.5,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.4 L=0.6,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.4 L=0.7,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.4 L=0.8,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.4 L=0.9,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.5 L=0,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.5 L=0.1,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.5 L=0.2,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.5 L=0.3,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.5 L=0.4,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.5 L=0.5,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.5 L=0.6,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.5 L=0.7,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.5 L=0.8,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.5 L=0.9,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.6 L=0,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.6 L=0.1,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.6 L=0.2,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.6 L=0.3,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.6 L=0.4,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.6 L=0.5,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.6 L=0.6,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.6 L=0.7,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.6 L=0.8,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.6 L=0.9,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.7 L=0,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.7 L=0.1,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.7 L=0.2,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.7 L=0.3,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.7 L=0.4,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.7 L=0.5,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.7 L=0.6,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.7 L=0.7,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.7 L=0.8,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.7 L=0.9,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.8 L=0,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.8 L=0.1,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.8 L=0.2,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.8 L=0.3,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.8 L=0.4,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.8 L=0.5,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.8 L=0.6,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.8 L=0.7,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.8 L=0.8,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.8 L=0.9,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.9 L=0,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.9 L=0.1,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.9 L=0.2,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.9 L=0.3,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.9 L=0.4,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.9 L=0.5,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.9 L=0.6,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.9 L=0.7,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.9 L=0.8,cell cross-difference (20 seeds),,r2,single,r2,,,none
+U=0.9 L=0.9,cell cross-difference (20 seeds),,r2,single,r2,,,none
+"20,000 options",corner interaction,,r3,single,r3,,,none
+"80,000 options",corner interaction,,r3,single,r3,,,none
+h=0.2,mean absolute local interaction,,r4,single,r4,,,none
+h=0.1,mean absolute local interaction,,r4,single,r4,,,none
+h=0.05,mean absolute local interaction,,r4,single,r4,,,none
+origin (S+U),0%,,d1,single,d1,9.246286274057864e-07,9.246286274057864e-07,none
+origin (S+U),5%,,d1,single,d1,5.189541126292265e-07,5.189541126292265e-07,none
+origin (S+U),10%,,d1,single,d1,0.00030585111125905676,0.00030585111125905676,none
+origin (S+U),15%,,d1,single,d1,7.767383294233855e-07,7.767383294233855e-07,none
+origin (S+U),20%,,d1,single,d1,4.9996417513113856e-08,4.9996417513113856e-08,none
+origin (S+U),25%,,d1,single,d1,2.8587035354195123e-08,2.8587035354195123e-08,none
+Delta P (share of sourcing options),"corner interaction (M11 - M10) - (M01 - M00), origin first, lane second",,d2,single,d2,,,none
+Delta R (share of full-information sourcing value),"corner interaction (M11 - M10) - (M01 - M00), origin first, lane second",,d2,single,d2,,,none
+Delta R minus Delta P,"corner interaction (M11 - M10) - (M01 - M00), origin first, lane second",,d2,single,d2,,,none

@@ -1,0 +1,673 @@
+# Package copy of analysis_plan.locked.yaml (lock 3) with file paths renamed for this repository
+# (docs/file_map.md); every claim and setting is unchanged.
+# Revised before locking, 9 December 2026, after feedback triage Round 2 (F5, F3, F2) and the extended scope (F7d, F7c; F4 is descriptive, no module).
+# Claims marked EXPLORATORY rest on results already seen; see inspected.md. PROSPECTIVE claims were chosen before any of their values were seen.
+# Superseded draft (never locked): plan-superseded-before-lock-2026-12-09.yaml.
+# Revision 2, 9 December 2026 (to be locked by the author as lock 2, superseding lock 1): adds data id `duty` and
+# claim d1 for the duty-exposure follow-up (model/runs/2026-12-09-duty-exposure/). Claims i1-r4 and every other data
+# id are unchanged from lock 1 (copy: plan-locked-1-2026-12-09.yaml). The follow-up's design (plan.md) preceded its
+# run; its results, including paired intervals computed by the run script, were seen before this revision: d1 is
+# EXPLORATORY (inspected.md). stats-desk adds data files only through plan.yaml, hence a plan lock, not an amendment.
+# Revision 3, 9 December 2026 (to be locked by the author as lock 3, superseding lock 2): adds data id `corner` and
+# claim d2, recognition probability versus recognized sourcing value at the four baseline origin-lane corners
+# (model/runs/2026-12-09-corner-recognition/). Claims i1-d1 and every other data id are unchanged from lock 2 (copy:
+# plan-locked-2-2026-12-09.yaml). The follow-up's plan and decision rule (plan.md) preceded its run. Delta R is the
+# published i1 E1 value (seen); Delta P and Delta R minus Delta P had not been computed or read when this revision
+# was written (inspected.md).
+paper: recognized-network-flexibility-incom-2027
+written_after_results: true
+data:
+  interact: ../results/interactions/corner_interactions_per_seed.csv
+  e7corner: ../results/interactions/condition_map_corners_per_seed.csv
+  e8corner: ../results/interactions/regret_corner_per_seed.csv
+  rcorrect: ../results/interactions/correct_recognition.csv
+  partial: ../results/channels/partial_channels_per_seed.csv
+  channels: ../results/per_seed/channels_by_observability.csv
+  seeds20: inputs/corner_20_seeds_long.csv
+  cells20: ../results/robustness/cells_20_seeds.csv
+  bigsample: inputs/corner_by_sample_size_long.csv
+  resolution: inputs/local_interaction_by_step_long.csv
+  duty: inputs/duty_exposure_long.csv
+  corner: inputs/corner_recognition_long.csv
+claims:
+  # i1: EXPLORATORY (grid means published; E1 corner seen)
+  - id: i1
+    text: "Corner interaction of each grid (the increasing-differences comparison between the extremes of observability), replacing the grid-mean cross-difference"
+    where: "Section 5.1, paragraphs 1-2 (to be revised)"
+    type: single
+    module: seeds
+    data: interact
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "corner interaction"
+    measure: corner_interaction
+    system_col: experiment
+    systems:
+      - "E1 sourcing (U,L)"
+      - "E2 lane (L,F)"
+      - "E3 sourcing (U,L) with certificate 0.8"
+      - "E3 sourcing (own mapping U, certificate C)"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # i2: EXPLORATORY for E1 (seed-averaged value seen); per-seed values not seen
+  - id: i2
+    text: "Mean absolute cell cross-difference of each grid (includes Monte Carlo noise; not a noise-free interaction strength)"
+    where: "Section 5.1 (to be added)"
+    type: single
+    module: seeds
+    data: interact
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "mean absolute cross-difference"
+    measure: mean_abs_cross_diff
+    system_col: experiment
+    systems:
+      - "E1 sourcing (U,L)"
+      - "E2 lane (L,F)"
+      - "E3 sourcing (U,L) with certificate 0.8"
+      - "E3 sourcing (own mapping U, certificate C)"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # i3a: EXPLORATORY (grid means published; per-seed values not seen)
+  - id: i3a
+    text: "At tariffs 0.1-0.4 the corner interaction is positive for every confidence standard"
+    where: "Section 5.1, paragraph 3; Figure 1(a)"
+    type: single
+    module: seeds
+    data: e7corner
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "corner interaction by cell"
+    measure: corner_interaction
+    system_col: cell
+    systems:
+      - "t=0.1 q=0.6"
+      - "t=0.1 q=0.7"
+      - "t=0.1 q=0.8"
+      - "t=0.1 q=0.85"
+      - "t=0.1 q=0.9"
+      - "t=0.1 q=0.95"
+      - "t=0.2 q=0.6"
+      - "t=0.2 q=0.7"
+      - "t=0.2 q=0.8"
+      - "t=0.2 q=0.85"
+      - "t=0.2 q=0.9"
+      - "t=0.2 q=0.95"
+      - "t=0.3 q=0.6"
+      - "t=0.3 q=0.7"
+      - "t=0.3 q=0.8"
+      - "t=0.3 q=0.85"
+      - "t=0.3 q=0.9"
+      - "t=0.3 q=0.95"
+      - "t=0.4 q=0.6"
+      - "t=0.4 q=0.7"
+      - "t=0.4 q=0.8"
+      - "t=0.4 q=0.85"
+      - "t=0.4 q=0.9"
+      - "t=0.4 q=0.95"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # i3b: EXPLORATORY (grid means published; per-seed values not seen)
+  - id: i3b
+    text: "At tariffs 0.5-0.6 with standards of 0.8 and above the corner interaction is negative"
+    where: "Section 5.1, paragraph 3; Figure 1(a)"
+    type: single
+    module: seeds
+    data: e7corner
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "corner interaction by cell"
+    measure: corner_interaction
+    system_col: cell
+    systems:
+      - "t=0.5 q=0.8"
+      - "t=0.5 q=0.85"
+      - "t=0.5 q=0.9"
+      - "t=0.5 q=0.95"
+      - "t=0.6 q=0.8"
+      - "t=0.6 q=0.85"
+      - "t=0.6 q=0.9"
+      - "t=0.6 q=0.95"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # i3c: EXPLORATORY (grid means published; per-seed values not seen)
+  - id: i3c
+    text: "From a tariff of 1.0 up the corner interaction is negligible"
+    where: "Section 5.1, paragraph 3; Figure 1(a)"
+    type: single
+    module: seeds
+    data: e7corner
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "corner interaction by cell"
+    measure: corner_interaction
+    system_col: cell
+    systems:
+      - "t=1 q=0.6"
+      - "t=1 q=0.7"
+      - "t=1 q=0.8"
+      - "t=1 q=0.85"
+      - "t=1 q=0.9"
+      - "t=1 q=0.95"
+      - "t=1.26 q=0.6"
+      - "t=1.26 q=0.7"
+      - "t=1.26 q=0.8"
+      - "t=1.26 q=0.85"
+      - "t=1.26 q=0.9"
+      - "t=1.26 q=0.95"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # i4: EXPLORATORY (grid means published)
+  - id: i4
+    text: "Corner interaction of regret against that of recognized flexibility over origin x lanes (complements would make regret's negative)"
+    where: "Section 5.1, paragraph 1"
+    type: single
+    module: seeds
+    data: e8corner
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "corner interaction (E8)"
+    measure: value
+    system_col: quantity
+    systems:
+      - "regret corner interaction"
+      - "R corner interaction"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # p1: PROSPECTIVE (F3)
+  - id: p1
+    text: "Correctly recognized value against recognized value for sourcing switches at baseline, and the share confidently dismissed (R minus R_correct)"
+    where: "Section 5.1 or 5.3 (to be added)"
+    type: single
+    module: seeds
+    data: rcorrect
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "baseline values"
+    measure: value
+    system_col: quantity
+    systems:
+      - "R baseline"
+      - "R_correct baseline"
+      - "R minus R_correct baseline"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # p2: PROSPECTIVE (F3)
+  - id: p2
+    text: "Corner interaction of R_correct over origin x lanes, against that of R (robustness of the interaction result to the recognition definition)"
+    where: "Section 5.1 (to be added)"
+    type: single
+    module: seeds
+    data: rcorrect
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "corner interaction"
+    measure: value
+    system_col: quantity
+    systems:
+      - "R corner interaction (U x L)"
+      - "R_correct corner interaction (U x L)"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # p3: PROSPECTIVE (F2)
+  - id: p3
+    text: "Each partial channel to procurement changes the recognized share of sourcing switches relative to the partitioned case (table rows)"
+    where: "Section 5.3; Table 1 (to be replaced)"
+    type: batch
+    module: seeds
+    data: partial
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "Two-sided by default; the stated direction is recorded and checked separately."
+    direction: less
+    metric: "R_sourcing"
+    measure: R_sourcing
+    system_col: scenario
+    systems:
+      - "partitioned (S)"
+      - "origin (S+U)"
+      - "lane (S+L)"
+      - "facility (S+F)"
+      - "origin and lane (S+U+L)"
+      - "integrated (S+U+L+F)"
+    pairs: control
+    seed_col: seed
+    analysis: test
+    pairing: paired
+    pairing_reason: "Common random numbers: seed s draws the same states and noise for every channel scenario (round2.py evaluates all scenarios on the same draws D)."
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # p4: PROSPECTIVE (F2)
+  - id: p4
+    text: "Each partial channel changes correctly recognized sourcing value relative to the partitioned case (table rows)"
+    where: "Section 5.3; Table 1 (to be replaced)"
+    type: batch
+    module: seeds
+    data: partial
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "Two-sided by default; the stated direction is recorded and checked separately."
+    direction: less
+    metric: "R_correct_sourcing"
+    measure: R_correct_sourcing
+    system_col: scenario
+    systems:
+      - "partitioned (S)"
+      - "origin (S+U)"
+      - "lane (S+L)"
+      - "facility (S+F)"
+      - "origin and lane (S+U+L)"
+      - "integrated (S+U+L+F)"
+    pairs: control
+    seed_col: seed
+    analysis: test
+    pairing: paired
+    pairing_reason: "Common random numbers: seed s draws the same states and noise for every channel scenario (round2.py evaluates all scenarios on the same draws D)."
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # p5: PROSPECTIVE (F2)
+  - id: p5
+    text: "Each partial channel changes sourcing regret relative to the partitioned case (table rows)"
+    where: "Section 5.3; Table 1 (to be replaced)"
+    type: batch
+    module: seeds
+    data: partial
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "Two-sided by default; the stated direction is recorded and checked separately."
+    direction: greater
+    metric: "regret_share_sourcing"
+    measure: regret_share_sourcing
+    system_col: scenario
+    systems:
+      - "partitioned (S)"
+      - "origin (S+U)"
+      - "lane (S+L)"
+      - "facility (S+F)"
+      - "origin and lane (S+U+L)"
+      - "integrated (S+U+L+F)"
+    pairs: control
+    seed_col: seed
+    analysis: test
+    pairing: paired
+    pairing_reason: "Common random numbers: seed s draws the same states and noise for every channel scenario (round2.py evaluates all scenarios on the same draws D)."
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # p6: PROSPECTIVE (F2)
+  - id: p6
+    text: "Share of the full integration gain in recognized sourcing value recovered by each partial channel"
+    where: "Section 5.3; Table 1 (to be replaced)"
+    type: single
+    module: seeds
+    data: partial
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "recovery of R"
+    measure: recovery_R
+    system_col: scenario
+    systems:
+      - "origin (S+U)"
+      - "lane (S+L)"
+      - "facility (S+F)"
+      - "origin and lane (S+U+L)"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # p7: PROSPECTIVE (F2)
+  - id: p7
+    text: "Share of the full integration gain in correctly recognized sourcing value recovered by each partial channel"
+    where: "Section 5.3; Table 1 (to be replaced)"
+    type: single
+    module: seeds
+    data: partial
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "recovery of R_correct"
+    measure: recovery_R_correct
+    system_col: scenario
+    systems:
+      - "origin (S+U)"
+      - "lane (S+L)"
+      - "facility (S+F)"
+      - "origin and lane (S+U+L)"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # s1: PROSPECTIVE per-seed test of the original Table 1 (kept as supplementary results)
+  - id: s1
+    text: "Partitioning lowers the recognized share of sourcing switches at every observability level"
+    where: "Supplementary results (original Table 1)"
+    type: all-of
+    module: seeds
+    data: channels
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "Two-sided by default; the stated direction is recorded and checked separately."
+    direction: greater
+    metric: "R_sourcing"
+    measure: R_sourcing
+    system_col: channels
+    systems: [integrated, partitioned]
+    seed_col: seed
+    groups: observability
+    analysis: test
+    pairing: paired
+    pairing_reason: "Common random numbers: seed s draws the same states and noise for the integrated and the partitioned case (experiments.py e5 evaluates both on the same draws D)."
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # s2: PROSPECTIVE per-seed test of the original Table 1 (kept as supplementary results)
+  - id: s2
+    text: "Partitioning raises regret at every observability level"
+    where: "Supplementary results (original Table 1)"
+    type: all-of
+    module: seeds
+    data: channels
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "Two-sided by default; the stated direction is recorded and checked separately."
+    direction: less
+    metric: "regret_share"
+    measure: regret_share
+    system_col: channels
+    systems: [integrated, partitioned]
+    seed_col: seed
+    groups: observability
+    analysis: test
+    pairing: paired
+    pairing_reason: "Common random numbers: seed s draws the same states and noise for the integrated and the partitioned case (experiments.py e5 evaluates both on the same draws D)."
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # s3: PROSPECTIVE per-seed test of the original Table 1 (kept as supplementary results)
+  - id: s3
+    text: "Partitioning lowers recognized lane changes at every observability level"
+    where: "Supplementary results (original Table 1)"
+    type: all-of
+    module: seeds
+    data: channels
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "Two-sided by default; the stated direction is recorded and checked separately."
+    direction: greater
+    metric: "R_lane"
+    measure: R_lane
+    system_col: channels
+    systems: [integrated, partitioned]
+    seed_col: seed
+    groups: observability
+    analysis: test
+    pairing: paired
+    pairing_reason: "Common random numbers: seed s draws the same states and noise for the integrated and the partitioned case (experiments.py e5 evaluates both on the same draws D)."
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # s4: PROSPECTIVE per-seed test of the original Table 1 (kept as supplementary results)
+  - id: s4
+    text: "Partitioning raises the flow share of exercised value at every observability level"
+    where: "Supplementary results (original Table 1)"
+    type: all-of
+    module: seeds
+    data: channels
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "Two-sided by default; the stated direction is recorded and checked separately."
+    direction: less
+    metric: "flow_share_of_exercised"
+    measure: flow_share_of_exercised
+    system_col: channels
+    systems: [integrated, partitioned]
+    seed_col: seed
+    groups: observability
+    analysis: test
+    pairing: paired
+    pairing_reason: "Common random numbers: seed s draws the same states and noise for the integrated and the partitioned case (experiments.py e5 evaluates both on the same draws D)."
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # r1: PROSPECTIVE (F7d)
+  - id: r1
+    text: "Corner interaction of origin x lanes for sourcing switches over 20 seeds, and separately over the original 5 and the 15 new seeds"
+    where: "Section 5.1 (to be revised)"
+    type: single
+    module: seeds
+    data: seeds20
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "corner interaction"
+    measure: corner_interaction
+    system_col: seeds
+    systems:
+      - "all 20 seeds"
+      - "original seeds"
+      - "new seeds"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # r2: PROSPECTIVE (F7d); stability rule fixed now: a cell is sign-stable if its 95% interval over 20 seeds excludes zero
+  - id: r2
+    text: "Local cross-differences of the origin x lanes grid, cell by cell over 20 seeds"
+    where: "Section 5.1 (to be revised)"
+    type: single
+    module: seeds
+    data: cells20
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "cell cross-difference (20 seeds)"
+    measure: cross_diff
+    system_col: cell
+    systems:
+      - "U=0 L=0"
+      - "U=0 L=0.1"
+      - "U=0 L=0.2"
+      - "U=0 L=0.3"
+      - "U=0 L=0.4"
+      - "U=0 L=0.5"
+      - "U=0 L=0.6"
+      - "U=0 L=0.7"
+      - "U=0 L=0.8"
+      - "U=0 L=0.9"
+      - "U=0.1 L=0"
+      - "U=0.1 L=0.1"
+      - "U=0.1 L=0.2"
+      - "U=0.1 L=0.3"
+      - "U=0.1 L=0.4"
+      - "U=0.1 L=0.5"
+      - "U=0.1 L=0.6"
+      - "U=0.1 L=0.7"
+      - "U=0.1 L=0.8"
+      - "U=0.1 L=0.9"
+      - "U=0.2 L=0"
+      - "U=0.2 L=0.1"
+      - "U=0.2 L=0.2"
+      - "U=0.2 L=0.3"
+      - "U=0.2 L=0.4"
+      - "U=0.2 L=0.5"
+      - "U=0.2 L=0.6"
+      - "U=0.2 L=0.7"
+      - "U=0.2 L=0.8"
+      - "U=0.2 L=0.9"
+      - "U=0.3 L=0"
+      - "U=0.3 L=0.1"
+      - "U=0.3 L=0.2"
+      - "U=0.3 L=0.3"
+      - "U=0.3 L=0.4"
+      - "U=0.3 L=0.5"
+      - "U=0.3 L=0.6"
+      - "U=0.3 L=0.7"
+      - "U=0.3 L=0.8"
+      - "U=0.3 L=0.9"
+      - "U=0.4 L=0"
+      - "U=0.4 L=0.1"
+      - "U=0.4 L=0.2"
+      - "U=0.4 L=0.3"
+      - "U=0.4 L=0.4"
+      - "U=0.4 L=0.5"
+      - "U=0.4 L=0.6"
+      - "U=0.4 L=0.7"
+      - "U=0.4 L=0.8"
+      - "U=0.4 L=0.9"
+      - "U=0.5 L=0"
+      - "U=0.5 L=0.1"
+      - "U=0.5 L=0.2"
+      - "U=0.5 L=0.3"
+      - "U=0.5 L=0.4"
+      - "U=0.5 L=0.5"
+      - "U=0.5 L=0.6"
+      - "U=0.5 L=0.7"
+      - "U=0.5 L=0.8"
+      - "U=0.5 L=0.9"
+      - "U=0.6 L=0"
+      - "U=0.6 L=0.1"
+      - "U=0.6 L=0.2"
+      - "U=0.6 L=0.3"
+      - "U=0.6 L=0.4"
+      - "U=0.6 L=0.5"
+      - "U=0.6 L=0.6"
+      - "U=0.6 L=0.7"
+      - "U=0.6 L=0.8"
+      - "U=0.6 L=0.9"
+      - "U=0.7 L=0"
+      - "U=0.7 L=0.1"
+      - "U=0.7 L=0.2"
+      - "U=0.7 L=0.3"
+      - "U=0.7 L=0.4"
+      - "U=0.7 L=0.5"
+      - "U=0.7 L=0.6"
+      - "U=0.7 L=0.7"
+      - "U=0.7 L=0.8"
+      - "U=0.7 L=0.9"
+      - "U=0.8 L=0"
+      - "U=0.8 L=0.1"
+      - "U=0.8 L=0.2"
+      - "U=0.8 L=0.3"
+      - "U=0.8 L=0.4"
+      - "U=0.8 L=0.5"
+      - "U=0.8 L=0.6"
+      - "U=0.8 L=0.7"
+      - "U=0.8 L=0.8"
+      - "U=0.8 L=0.9"
+      - "U=0.9 L=0"
+      - "U=0.9 L=0.1"
+      - "U=0.9 L=0.2"
+      - "U=0.9 L=0.3"
+      - "U=0.9 L=0.4"
+      - "U=0.9 L=0.5"
+      - "U=0.9 L=0.6"
+      - "U=0.9 L=0.7"
+      - "U=0.9 L=0.8"
+      - "U=0.9 L=0.9"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # r3: PROSPECTIVE (F7d)
+  - id: r3
+    text: "Corner interaction with 80,000 options per type against 20,000, on the same 5 seeds"
+    where: "Section 5.1 or supplementary"
+    type: single
+    module: seeds
+    data: bigsample
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "corner interaction"
+    measure: corner_interaction
+    system_col: sample
+    systems:
+      - "20,000 options"
+      - "80,000 options"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # r4: PROSPECTIVE (F7c)
+  - id: r4
+    text: "Mean absolute local interaction on the resolution-free scale |Delta|/h^2, at grid steps 0.2, 0.1 and 0.05"
+    where: "Supplementary"
+    type: single
+    module: seeds
+    data: resolution
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "No direction is tested; the interval is two-sided."
+    metric: "mean absolute local interaction"
+    measure: mean_abs_local_interaction
+    system_col: step
+    systems:
+      - "h=0.2"
+      - "h=0.1"
+      - "h=0.05"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # d1: EXPLORATORY (follow-up results and run-script intervals seen before this revision; inspected.md)
+  - id: d1
+    text: "Difference between the gains in recognized sourcing value from sharing origin and from sharing lane information with procurement, at each tested duty on a non-qualifying alternative source (follow-up sensitivity analysis)"
+    where: "Section 5.3, Table 2; Section 6"
+    type: single
+    module: seeds
+    data: duty
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "Table 2 reports two-sided pointwise intervals; no direction is tested."
+    metric: "gain over procurement's own information (percentage points of full-information sourcing value)"
+    measure: gain_pp
+    system_col: channel
+    systems: ["origin (S+U)", "lane (S+L)"]
+    seed_col: seed
+    groups: duty
+    analysis: test
+    pairing: paired
+    pairing_reason: "Common random numbers: seed s draws the same states and noise for every channel and duty (duty_exposure.py evaluates all of them on one draw per seed)."
+    table_reports: mean-over-seeds
+    interval_level: 0.95
+  # d2: Delta R EXPLORATORY (published as i1 E1); Delta P and Delta R minus Delta P PROSPECTIVE (not computed or read before this revision; inspected.md)
+  - id: d2
+    text: "Corner interaction of recognition probability P (share of sourcing options with a confident judgment) and of recognized sourcing value R at the four baseline origin-lane corners, and their within-seed difference (follow-up)"
+    where: "Follow-up report runs/2026-12-09-corner-recognition (candidate sentence for Section 5.1)"
+    type: single
+    module: seeds
+    data: corner
+    alpha: 0.05
+    sides: two-sided
+    sides_reason: "The decision rule reads each sign from whether the two-sided 95% interval lies entirely above or below zero; no direction is tested."
+    metric: "corner interaction (M11 - M10) - (M01 - M00), origin first, lane second"
+    measure: value
+    system_col: quantity
+    systems:
+      - "Delta P (share of sourcing options)"
+      - "Delta R (share of full-information sourcing value)"
+      - "Delta R minus Delta P"
+    seed_col: seed
+    analysis: summary
+    table_reports: mean-over-seeds
+    interval_level: 0.95

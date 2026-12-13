@@ -1,0 +1,12 @@
+check,detail,value,reference
+a_split,"x=(0.3,0.0), S=1, q=0.8",0.19802,0.198583510412083
+a_split,"x=(0.15,0.15), S=1, q=0.8",0.19864,0.198583510412083
+a_split,"x=(0.2,0.1), S=1, q=0.8",0.199335,0.198583510412083
+c_turning_points,q=0.6,0.0216;0.7445,0.0216;0.7445
+c_turning_points,q=0.7,0.0950;0.7238,0.0950;0.7238
+c_turning_points,q=0.8,0.2691;0.6579,0.2691;0.6579
+c_turning_points,q=0.841,0.4808;0.5185,0.4808;0.5185
+c_turning_points,q=0.85,none,none
+c_turning_points,q=0.9,none,none
+e_value_weighted_curvature,"mu=0, Omega=1, q=0.9, X=0.7",-0.0683,1.3448
+e_value_weighted_curvature,"mu=0, Omega=1, q=0.9, X=0.3",1.6194,2.6484

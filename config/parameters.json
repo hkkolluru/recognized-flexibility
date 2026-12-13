@@ -1,0 +1,134 @@
+{
+  "_note": "Stylized parameters. Values are fractions of a part's annual import value. Not estimates.",
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "q": 0.8,
+  "tariff": {
+    "t_cn": 0.5,
+    "t_mx_nonqualifying": 0.25,
+    "rvc_threshold": 0.6
+  },
+  "sourcing": {
+    "n": 20000,
+    "switch_cost_uniform": [
+      0.1,
+      0.4
+    ],
+    "S": {
+      "mean": 0.1,
+      "sd": 0.06
+    },
+    "U": {
+      "mean": 0.6,
+      "sd": 0.15
+    },
+    "L": {
+      "mean": 0.0,
+      "sd": 0.04
+    },
+    "F": {
+      "mean": 0.02,
+      "sd": 0.03
+    }
+  },
+  "lane": {
+    "n": 20000,
+    "gain_uniform": [
+      0.0,
+      0.08
+    ],
+    "L": {
+      "mean": 0.02,
+      "sd": 0.03
+    },
+    "F": {
+      "mean": 0.01,
+      "sd": 0.02
+    }
+  },
+  "flow": {
+    "n": 20000,
+    "gain_uniform": [
+      0.0,
+      0.1
+    ],
+    "I1": {
+      "mean": 0.03,
+      "sd": 0.02
+    },
+    "I2": {
+      "mean": 0.01,
+      "sd": 0.02
+    }
+  },
+  "baseline_observability": {
+    "S": 0.8,
+    "U": 0.2,
+    "L": 0.5,
+    "F": 0.5,
+    "I": 0.9,
+    "C": 0.0
+  },
+  "grid_step": 0.1,
+  "e4_profiles": 1500,
+  "e4_band": [
+    0.48,
+    0.52
+  ],
+  "e5_levels": [
+    0.5,
+    0.7,
+    0.9
+  ],
+  "e6": {
+    "q": [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "t_cn": [
+      0.2,
+      0.5,
+      1.26
+    ],
+    "prior_sd_scale": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "observability_form": [
+      "linear",
+      "concave",
+      "convex"
+    ]
+  },
+  "e7": {
+    "t_cn": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.8,
+      1.0,
+      1.26
+    ],
+    "q": [
+      0.6,
+      0.7,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "seeds": 3
+  }
+}

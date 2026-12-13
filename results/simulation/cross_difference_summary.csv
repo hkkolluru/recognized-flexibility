@@ -1,0 +1,5 @@
+experiment,mean_cross_diff,sd_across_seeds,share_cells_positive
+"E1 sourcing (U,L)",-0.0002872915684633074,6.26613811830052e-05,0.38
+"E2 lane (L,F)",-0.0006753310150322607,7.735280111674445e-05,0.27
+"E3 sourcing (U,L) with certificate 0.8",-0.00010384514862818415,2.9942142621323347e-05,0.43
+"E3 sourcing (own mapping U, certificate C)",-0.006565887947695909,5.430996628587565e-05,0.01

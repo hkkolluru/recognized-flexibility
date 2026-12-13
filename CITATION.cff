@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the paper."
+title: "Recognized Flexibility in Supply Networks: code, results and statistical records"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - name: "The authors of 'Recognized Flexibility in Supply Networks'"
+preferred-citation:
+  type: conference-paper
+  title: "Recognized Flexibility in Supply Networks: Information Access and Decision Rights"
+  authors:
+    - name: "The authors of 'Recognized Flexibility in Supply Networks'"
+  conference:
+    name: "INCOM 2027, IFAC Symposium on Information Control Problems in Manufacturing"
+  year: 2027
+  notes: "Prepared for review"

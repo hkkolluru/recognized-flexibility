@@ -1,0 +1,21 @@
+experiment,seed,mean_cross_diff,share_cells_positive
+"E1 sourcing (U,L)",101,-0.00018913517075379692,0.43
+"E1 sourcing (U,L)",202,-0.000307002775443348,0.43
+"E1 sourcing (U,L)",303,-0.00027813024523295983,0.45
+"E1 sourcing (U,L)",404,-0.0003014198849403005,0.43
+"E1 sourcing (U,L)",505,-0.00036076976594613176,0.4
+"E2 lane (L,F)",101,-0.0006927783017910633,0.32
+"E2 lane (L,F)",202,-0.0007373880389740362,0.39
+"E2 lane (L,F)",303,-0.0005906567457132389,0.4
+"E2 lane (L,F)",404,-0.0007572735560665761,0.34
+"E2 lane (L,F)",505,-0.000598558432616389,0.34
+"E3 sourcing (U,L) with certificate 0.8",101,-5.819048113308356e-05,0.43
+"E3 sourcing (U,L) with certificate 0.8",202,-0.00011698169550169445,0.46
+"E3 sourcing (U,L) with certificate 0.8",303,-9.646214891910532e-05,0.49
+"E3 sourcing (U,L) with certificate 0.8",404,-0.0001083255487321455,0.45
+"E3 sourcing (U,L) with certificate 0.8",505,-0.000139265868854892,0.43
+"E3 sourcing (own mapping U, certificate C)",101,-0.006640186375604766,0.05
+"E3 sourcing (own mapping U, certificate C)",202,-0.00650907512441942,0.02
+"E3 sourcing (own mapping U, certificate C)",303,-0.006602254194150647,0.01
+"E3 sourcing (own mapping U, certificate C)",404,-0.006550748066008497,0.05
+"E3 sourcing (own mapping U, certificate C)",505,-0.006527175978296214,0.03

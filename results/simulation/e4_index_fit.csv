@@ -1,0 +1,5 @@
+model,out_of_sample_R2
+equal_weight_index,0.512913203038547
+weighted_additive,0.9962544619926221
+separable_cubic,0.9976480525967721
+separable_plus_pairs,0.9980172755930996

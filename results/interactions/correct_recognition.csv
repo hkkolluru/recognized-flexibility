@@ -1,0 +1,26 @@
+quantity,seed,value
+R baseline,101,0.3920210737418931
+R_correct baseline,101,0.3833119975936764
+R minus R_correct baseline,101,0.008709076148216699
+R corner interaction (U x L),101,-0.018913517075379638
+R_correct corner interaction (U x L),101,-0.01946820926720433
+R baseline,202,0.4025645562681121
+R_correct baseline,202,0.392582766968724
+R minus R_correct baseline,202,0.009981789299388089
+R corner interaction (U x L),202,-0.030700277544334853
+R_correct corner interaction (U x L),202,-0.029839625472889708
+R baseline,303,0.38849027003305386
+R_correct baseline,303,0.37967807381449425
+R minus R_correct baseline,303,0.00881219621855961
+R corner interaction (U x L),303,-0.027813024523296037
+R_correct corner interaction (U x L),303,-0.027131418582402034
+R baseline,404,0.39561597380203734
+R_correct baseline,404,0.3859494758917136
+R minus R_correct baseline,404,0.009666497910323757
+R corner interaction (U x L),404,-0.030141988494030048
+R_correct corner interaction (U x L),404,-0.03050598113901032
+R baseline,505,0.39802978594780586
+R_correct baseline,505,0.3909742831643384
+R minus R_correct baseline,505,0.007055502783467449
+R corner interaction (U x L),505,-0.03607697659461312
+R_correct corner interaction (U x L),505,-0.03584371035364731

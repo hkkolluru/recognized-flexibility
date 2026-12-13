@@ -1,0 +1,13 @@
+[project]
+name = "recognized-flexibility"
+version = "1.0.0"
+description = "Replication package for 'Recognized Flexibility in Supply Networks: Information Access and Decision Rights' (submitted to INCOM 2027)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.13"
+dependencies = [
+    "numpy==2.3.5",
+    "scipy==1.16.3",
+    "matplotlib==3.10.9",
+    "pyyaml>=6.0",
+]

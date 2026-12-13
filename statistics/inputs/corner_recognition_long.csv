@@ -1,0 +1,16 @@
+quantity,seed,value
+Delta P (share of sourcing options),101,0.026150000000000062
+Delta R (share of full-information sourcing value),101,-0.018913517075379693
+Delta R minus Delta P,101,-0.045063517075379755
+Delta P (share of sourcing options),202,0.02015
+Delta R (share of full-information sourcing value),202,-0.030700277544334797
+Delta R minus Delta P,202,-0.0508502775443348
+Delta P (share of sourcing options),303,0.019600000000000062
+Delta R (share of full-information sourcing value),303,-0.02781302452329598
+Delta R minus Delta P,303,-0.04741302452329604
+Delta P (share of sourcing options),404,0.020049999999999985
+Delta R (share of full-information sourcing value),404,-0.030141988494030048
+Delta R minus Delta P,404,-0.05019198849403003
+Delta P (share of sourcing options),505,0.018850000000000006
+Delta R (share of full-information sourcing value),505,-0.036076976594613175
+Delta R minus Delta P,505,-0.05492697659461318
